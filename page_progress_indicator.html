@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth font-montserrat">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="bg-gray-100 min-h-screen pt-16">
+    <div  class="w-full h-[4px] bg-white fixed left-0 top-0 z-10 hidden" id="progressbar">
+        <div id="progress" class="bg-orange-400 h-[4px] w-0" ></div>
+    </div>
+    <nav class="bg-gray-800 fixed top-0 left-0 w-full  ">
+        <div class="mx-auto   max-w-[900px] px-5 sm:px-6 lg:px-8 ">
+            <div class="flex h-16 items-center justify-between">
+
+                <div class="flex items-center">
+                    <div class="sm:hidden">
+                        <button type="button" id="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false" class="relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                            <span class="sr-only">Open main menu</span>
+                            <svg class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                            </svg>
+                            <svg class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="flex-shrink-0 ml-4 sm:ml-0">
+                        <h1 class="text-white text-2xl">Mr.POPO</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <div class="hidden sm:ml-6 sm:block">
+                        <div class="flex space-x-4">
+                            <a href="#" class="rounded-md px-3 py-2 text-sm font-medium text-white" aria-current="page">Home</a>
+                            <a href="#products" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Products</a>
+                            <a href="#service" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Service</a>
+                            <a href="#aboutme" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white">About Me</a>
+                        </div>
+                    </div>
+
+                    <div class="hidden sm:ml-6 sm:block">
+                        </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hidden" id="mobile-menu">
+            <div class="space-y-1 px-2 pt-2 pb-3 sm:hidden">
+                <a href="#" class="block rounded-md bg-gray-900 px-3 py-2 text-base font-medium text-white" aria-current="page">Home</a>
+                <a href="#products" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Products</a>
+                <a href="#service" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Service</a>
+                <a href="#aboutme" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">About Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <img src="https://cdn.mos.cms.futurecdn.net/Z7t7AD6Xtni6T9r2YiNuK.jpg" alt="Hero Image" class="w-full h-auto max-h-[60vh] object-cover">
+    </main>
+    
+    
+        <section  id="products" class="scroll-mt-16 mt-20">
+            <div class="mx-auto   max-w-[900px] px-5 sm:px-6 lg:px-8 border-1 border-gray-500 p-4  ">
+              
+              <h1 class="text-2xl">Products</h1>
+              <div class="flex flex-col md:flex-row justify-between items-center gap-4 mt-2">
+                <img src="https://picsum.photos/400/250" alt="" class="w-full md:w-[400px] h-auto rounded">
+                <p class="text-gray-800">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint modi facere dolorem sunt, placeat itaque minus, explicabo illo, maxime magnam corrupti aliquid molestiae impedit eos debitis culpa sequi maiores deserunt!</p>
+              </div>
+        </section>
+
+        <section id="service" class="scroll-mt-16 mt-20">
+          <div class="mx-auto   max-w-[900px] px-5 sm:px-6 lg:px-8 border-1 border-gray-500 p-4">
+            <h1 class="text-2xl">Service</h1>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mt-2">
+              <img src="https://picsum.photos/400/250" alt="" class="w-full md:w-[400px] h-auto rounded">
+              <p class="text-gray-800">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint modi facere dolorem sunt, placeat itaque minus, explicabo illo, maxime magnam corrupti aliquid molestiae impedit eos debitis culpa sequi maiores deserunt!</p>
+            </div>
+          </div>
+        </section>
+
+        <section  id="aboutme" class="scroll-mt-16 mt-20">
+          <div class="mx-auto   max-w-[900px] px-5 sm:px-6 lg:px-8 border-1 border-gray-500 p-4">
+            <h1 class="text-2xl">About Me</h1>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mt-2">
+              <img src="https://picsum.photos/400/250" alt="" class="w-full md:w-[400px] h-auto rounded">
+              <p class="text-gray-800">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint modi facere dolorem sunt, placeat itaque minus, explicabo illo, maxime magnam corrupti aliquid molestiae impedit eos debitis culpa sequi maiores deserunt!</p>
+            </div>
+          </div>
+        </section>
+        
+
+        <button id="scrolltop" class="fixed bottom-6 right-6 sm:bottom-10 sm:right-10 p-2 text-2xl sm:text-3xl cursor-pointer border-1 border-black rounded-md bg-white/80 backdrop-blur hidden">&uarr;</button>
+      
+    
+    
+
+    <script>
+        // hamburger menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = mobileMenuButton.querySelector('svg:first-child');
+        const xIcon = mobileMenuButton.querySelector('svg:last-child');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            hamburgerIcon.classList.toggle('hidden');
+            xIcon.classList.toggle('hidden');
+        });
+
+        const progressbar = document.getElementById('progressbar')
+        const progress = document.getElementById('progress')
+        window.onscroll=()=>scrollprogress()
+        function scrollprogress(){
+          const pageheight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+          const scrolltop = document.documentElement.scrollTop
+          const scrollpercentage = (scrolltop/pageheight)*100
+          progressbar.classList.remove("hidden")
+          progress.style.width=scrollpercentage+"%"
+        }
+
+        const scrollbtn = document.getElementById('scrolltop')
+        const rootel = document.documentElement
+
+        document.addEventListener("scroll",showbtn)
+        document.addEventListener("click",scrolltotop)
+        function showbtn(){
+            const scrolltotal = rootel.scrollHeight - rootel.clientHeight
+            if(rootel.scrollTop/scrolltotal>0.5){
+                scrollbtn.classList.remove("hidden")
+            }else{
+                scrollbtn.classList.add("hidden")
+            }
+        }
+
+        function scrolltotop(){
+            rootel.scrollTo({
+                top:0,
+                behavior:"smooth"
+            })
+        }
+    </script>
+
+</body>
+</html>

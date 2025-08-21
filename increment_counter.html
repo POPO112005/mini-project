@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="font-montserrat">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Increment Counter</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="bg-sky-100 min-h-screen flex items-center justify-center">
+
+    <div class="w-full max-w-4xl px-4 flex flex-col md:flex-row items-center justify-center gap-8 text-center">
+
+        <div class="flex flex-col items-center justify-center gap-4">
+            <i class="fa-brands fa-facebook text-blue-600 fa-3x"></i>
+            <span class="text-4xl sm:text-5xl font-bold" id="facebook" data-target="10000">0</span>
+            <p class="text-gray-500">Facebook Followers</p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center gap-4">
+            <i class="fa-brands fa-youtube text-red-600 fa-3x"></i>
+            <span class="text-4xl sm:text-5xl font-bold" id="youtube" data-target="20000">0</span>
+            <p class="text-gray-500">Youtube Subscribers</p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center gap-4">
+            <i class="fa-brands fa-instagram text-pink-500 fa-3x"></i>
+            <span class="text-4xl sm:text-5xl font-bold" id="instagram" data-target="2980">0</span>
+            <p class="text-gray-500">Instagram Followers</p>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. เลือกทุก element ที่มี attribute 'data-target' มาเก็บเป็นรายการ
+        const counters = document.querySelectorAll('[data-target]');
+
+        // 2. วนลูป (forEach) ไปที่แต่ละ counter ในรายการ
+        counters.forEach(counter => {
+            // ฟังก์ชันสำหรับนับเลขของแต่ละ counter
+            const updateCounter = () => {
+                const target = +counter.getAttribute('data-target'); // ดึงค่าเป้าหมาย
+                const start = +counter.innerText; 
+                
+                // คำนวณค่าที่จะเพิ่มขึ้นในแต่ละครั้ง (ยิ่งตัวหารเยอะ ยิ่งช้า)
+                const increment = target / 200;
+
+                if (start < target) {
+                    // 4. อัปเดตค่าตัวเลข
+                    counter.innerText = `${Math.ceil(start + increment)}`;
+                    // เรียกใช้ฟังก์ชันตัวเองอีกครั้งในอีก 1 มิลลิวินาที
+                    setTimeout(updateCounter, 1);
+                } else {
+                    // เมื่อนับถึงเป้าหมายแล้ว ให้แสดงค่าเป้าหมายเลย
+                    counter.innerText = target;
+                }
+            };
+            
+            // เริ่มการทำงานของฟังก์ชันนับเลข
+            updateCounter();
+        });
+    </script>
+</body>
+</html>

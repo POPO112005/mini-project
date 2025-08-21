@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" class="font-montserrat">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input character count</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-sky-500 min-h-screen flex items-center justify-center px-4">
+    <div class="w-full max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+        <div>
+            <div class="p-8 flex flex-col items-center text-center">
+                <div class="uppercase tracking-wide text-sm text-indigo-500 font-semibold"></div>
+                <h1 class="block mt-1 leading-tight font-medium text-black text-2xl sm:text-3xl">Count the number of characters</h1>
+                <span  id="count" class="mt-8 text-4xl sm:text-5xl">0</span>
+                <input type="text" id="input" class="bg-white border rounded mt-8 p-2 w-full max-w-sm">
+            </div>
+        </div>
+    </div>
+    <script>
+        const count = document.getElementById('count')
+        const input = document.getElementById('input')
+        input.addEventListener("keyup",()=>{
+            count.innerHTML = input.value.replace(/\s/g, '').length
+        })
+    </script>
+</body>
+
+</html>

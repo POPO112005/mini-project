@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" class="font-montserrat">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information on each country's capital city</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-r from-[#d4d3dd] to-[#efefbb] min-h-screen flex flex-col items-center">
+    <h1 class="text-2xl sm:text-3xl font-bold my-8 text-center px-4">Information on each country's capital city</h1>
+    <div class="container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 px-4 w-full max-w-7xl" id="container"></div>
+    <script >
+
+        const container = document.getElementById("container")
+
+        const getCountries = async () => {
+            const url = 'https://restcountries.com/v3.1/all?fields=name,capital,flags'
+            const res = await fetch(url)
+            const items = await res.json()
+            items.forEach(element => {
+                createCard(element)
+            });
+        }
+
+        const createCard = (data) => {
+            const cardEl = document.createElement("div")
+            // เปลี่ยนจากการใช้ class "country" มาเป็น class ของ Tailwind โดยตรง
+            cardEl.className = "bg-gray-100 rounded-xl shadow-lg p-5 text-center transition-transform duration-200 hover:translate-y-1"
+            
+            const contentHTML = `
+                <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 mx-auto">
+                    <img src="${data.flags.svg}" alt="Flag of ${data.name}" class="w-full h-full object-contain mt-3"/>
+                </div>
+                <div class="mt-5">
+                    <h3 class="text-lg sm:text-xl font-bold">${data.name.common}</h3>
+                    <small>Capital : <span>${data.capital ? data.capital : 'N/A'}</span></small>
+                </div>
+            `
+            cardEl.innerHTML = contentHTML
+            container.appendChild(cardEl)
+        }
+
+getCountries()
+    </script>
+</body>
+</html>

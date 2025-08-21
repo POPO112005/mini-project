@@ -1,0 +1,44 @@
+    <!DOCTYPE html>
+    <html lang="en" class="font-montserrat">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Image gallery popup</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body>
+        <div class="image-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 w-full min-h-screen gap-2 p-2 max-w-6xl mx-auto">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_1.jpg" alt="1">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_2.jpg" alt="2">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_3.jpg" alt="3">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_4.jpg" alt="4">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_5.jpg" alt="5">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_6.jpg" alt="6">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_7.jpg" alt="7">
+            <img class="w-full h-full object-cover cursor-pointer" src="foods-images/small/s_8.jpg" alt="8">
+        </div>
+        <div class="bg-black/60 fixed left-0 top-0 w-full h-full hidden" id="popup">
+            <img src="foods-images/full/1.jpg" alt="" id="fullsize" class="absolute max-w-[95vw] sm:max-w-[90vw] max-h-[80vh] w-auto h-auto top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md shadow-xl">
+        </div>
+
+        <script>
+            const smallimg = document.querySelectorAll('.image-grid img')
+            const fullimg = document.getElementById('fullsize')
+            const popup = document.getElementById('popup');
+            smallimg.forEach(img=>{
+                img.addEventListener("click",()=>{
+                    const fullsize = img.getAttribute('alt')
+                    const path = `foods-images/full/${fullsize}.jpg`
+                    fullimg.src=path 
+                    popup.classList.remove('hidden');
+                    
+                })
+            })
+            popup.addEventListener("click", (e) => {
+                if (e.target === popup) {
+                popup.classList.add('hidden');
+            }
+            });
+        </script>
+    </body>
+    </html>

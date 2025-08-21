@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" class="font-montserrat">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vowels_counting</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-cyan-300 min-h-screen flex justify-center items-center px-4">
+    <div class="w-full max-w-md bg-white rounded-lg flex flex-col justify-center items-center gap-4 p-6 shadow">
+        <h1 class="text-center text-2xl">Vowels counting</h1>
+        <p id="count" class="text-3xl">0</p>
+        <input type="text" id="input" class="border-1 w-full max-w-sm px-3 py-2 rounded-lg" placeholder="Enter text">
+    </div>
+
+    <script>
+        
+        const count = document.getElementById('count')
+        const input = document.getElementById('input')
+        input.addEventListener("keyup",()=>{
+            let word = input.value.toLowerCase()
+            let vowelcount = 0
+            for(let i =0;i<word.length;i++){
+                let letter = word[i]
+                if(letter.match(/([a,e,i,o,u])/)){
+                    vowelcount++;
+                }
+            }
+            count.innerHTML = `${vowelcount}`
+        })
+        
+    
+    </script>
+</body>
+</html>

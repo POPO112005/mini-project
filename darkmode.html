@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="font-montserrat">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darkmode</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-white min-h-screen flex items-center justify-center transition-colors duration-500 ease-in-out">
+    <div class="w-full max-w-md px-4 text-center space-y-6">
+        <span id="time" class="block text-4xl sm:text-5xl md:text-6xl font-semibold"></span>
+        <button class="w-full sm:w-auto inline-flex items-center justify-center bg-black text-white px-5 py-3 rounded-xl cursor-pointer" id="toggle">Darkmode</button>
+    </div>
+
+    <script>
+        const timeEl = document.getElementById('time')
+        const togglebtn = document.getElementById('toggle')
+        function settime(){
+            const time = new Date()
+            const hours = time.getHours()
+            const minutes = time.getMinutes()
+            const seconds = time.getSeconds()
+            timeEl.innerHTML=`${hours<10 ? `0${hours}`: hours}:
+            ${minutes<10 ? `0${minutes}` : minutes}:
+            ${seconds<10 ? `0${seconds}` : seconds}`
+
+        }
+        settime()
+        setInterval(settime,1000)
+
+        togglebtn.addEventListener("click",()=>{
+            const body = document.body
+            body.classList.toggle('bg-white');
+            body.classList.toggle('bg-black');
+
+            const isDarkMode = body.classList.contains('bg-black');
+
+            if (isDarkMode) {
+                togglebtn.textContent = 'LightMode';
+                togglebtn.classList.remove('bg-black', 'text-white');
+                togglebtn.classList.add('bg-white', 'text-black');
+                timeEl.classList.add('text-white')
+            } else {
+                togglebtn.textContent = 'DarkMode';
+                togglebtn.classList.remove('bg-white', 'text-black');
+                togglebtn.classList.add('bg-black', 'text-white');
+                timeEl.classList.remove('text-white')
+                
+            }
+        })
+    </script> 
+</body>
+</html>

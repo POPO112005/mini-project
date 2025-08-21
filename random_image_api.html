@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" class="font-montserrat">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random image API</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex items-center justify-center flex-col min-h-screen px-4">
+    <h1 class="text-3xl sm:text-4xl font-bold my-6 text-center">Random image</h1>
+    <div class="container w-full max-w-6xl"></div>
+    <script>
+        const container = document.querySelector(".container");
+        const rows = 4
+        const cols = 3
+        container.className = "flex items-center justify-center gap-4 flex-wrap mx-auto"
+        function randomnumber(){
+            return Math.floor(Math.random()*500)
+        }
+        for(let i = 0;i<rows*cols;i++){
+            const url = `https://picsum.photos/${randomnumber()}`
+
+            const imgel = document.createElement("img")
+            imgel.src=url
+            imgel.className = "w-[140px] h-[140px] xs:w-[200px] xs:h-[200px] sm:w-[240px] sm:h-[240px] md:w-[280px] md:h-[280px] object-cover max-w-full rounded-md shadow-lg transition-transform duration-300 hover:scale-[0.98]"
+            container.appendChild(imgel);
+        }
+        
+    </script>
+</body>
+</html>
